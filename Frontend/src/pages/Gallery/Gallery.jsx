@@ -140,85 +140,148 @@ const filterCategories = [
 
 const exclusivePhotos = [
   {
-    id: 1,
-    title: 'Golden Gate Sunset & Pacific Headlands',
+    id: 'san-francisco-headlands',
+    name: 'San Francisco & Pacific Headlands',
     location: 'San Francisco, USA',
+    country: 'United States',
     region: 'Americas',
     image: gallerySfUsaImg,
-    explanation: 'Perched above the Marin Headlands at golden hour, this vantage captures the iconic crimson suspension towers of the Golden Gate Bridge greeting the Pacific swell as coastal fog rolls silently through the strait.',
-    insiderNote: 'Sunset catamaran sail beneath the bridge followed by private hillside wine tasting in the Marin Highlands.'
+    tagline: 'Crimson suspension towers greeting Pacific swells through golden-hour coastal fog.',
+    description: 'Perched above the Marin Headlands at golden hour, this vantage captures the iconic crimson suspension towers of the Golden Gate Bridge greeting the Pacific swell as coastal fog rolls silently through the strait. The dramatic convergence of monumental civil engineering and rugged North Coast topography defines Northern California’s maritime spirit.',
+    highlights: [
+      'Sunset catamaran sail beneath the Golden Gate Bridge',
+      'Private Marin Highlands wine tasting & scenic bluff overlook',
+      'Helicopter skyline transfer over San Francisco Bay',
+      'Sausalito waterfront dinner with panoramic city lights'
+    ]
   },
   {
-    id: 2,
-    title: 'Historic Jordaan Canals & Arched Bridges',
+    id: 'amsterdam-jordaan-canals',
+    name: 'Amsterdam & Jordaan Waterways',
     location: 'Amsterdam, Netherlands',
+    country: 'Netherlands',
     region: 'Europe',
     image: galleryAmsterdamImg,
-    explanation: 'A peaceful morning scene along the Brouwersgracht canal ring, featuring centuries-old Dutch Renaissance gabled brick merchant houses mirrored across still waterways lined with vintage bicycles and weeping willows.',
-    insiderNote: 'Sunrise wooden salon boat cruise navigating historic locks before the morning rush.'
+    tagline: 'Mirroring waterways, 17th-century merchant gables, and quiet morning bicycles.',
+    description: 'A serene morning scene along the Brouwersgracht canal ring, featuring centuries-old Dutch Renaissance gabled brick merchant houses mirrored across still waterways lined with vintage bicycles and weeping willows. Away from the central avenues, the Jordaan quarter preserves the intimate village charm of Amsterdam’s Golden Age.',
+    highlights: [
+      'Sunrise private wooden salon boat cruise through historic locks',
+      'Jordaan hidden courtyard (hofjes) private historian walk',
+      'Boutique townhouse hotel suite along the Herengracht',
+      'Artisan cheese and Dutch gin private masterclass'
+    ]
   },
   {
-    id: 3,
-    title: 'Crimson Dunes of the Arabian Desert',
+    id: 'dubai-crimson-dunes',
+    name: 'Rub\' al Khali Crimson Sands',
     location: 'Dubai, UAE',
+    country: 'United Arab Emirates',
     region: 'Middle East',
     image: h13Img,
-    explanation: "Wind-carved crests of red barchan sand dunes rippling toward the twilight horizon of the Rub' al Khali desert, untouched by city lights and bathed in ambient amber glow.",
-    insiderNote: 'Bespoke desert camel trek ending at a private Bedouin campfire feast beneath the Arabian starlight.'
+    tagline: 'Wind-sculpted sand dunes rippling toward silent twilight horizons.',
+    description: 'Wind-carved crests of red barchan sand dunes rippling toward the twilight horizon of the Rub\' al Khali desert, untouched by city lights and bathed in ambient amber glow. As the desert cools, the sands shift from ochre to deep crimson, revealing the timeless majesty and quiet power of the Arabian wilderness.',
+    highlights: [
+      'Bespoke sunset camel trek across undisturbed virgin dunes',
+      'Private Bedouin campfire dinner beneath canopy starlight',
+      'Luxury desert pool sanctuary at Al Maha resort',
+      'Astronomy & desert nocturnal wildlife guided safari'
+    ]
   },
   {
-    id: 4,
-    title: 'Landwasser Mountain Viaduct & Glacier Rail',
+    id: 'swiss-landwasser-viaduct',
+    name: 'Landwasser Viaduct & Rhaetian Rail',
     location: 'Graubünden, Switzerland',
+    country: 'Switzerland',
     region: 'Europe',
     image: t1Img,
-    explanation: 'The legendary 65-meter-high curved limestone viaduct towering over the rugged Landwasser gorge, where the Glacier Express disappears seamlessly into a sheer cliffside tunnel.',
-    insiderNote: 'Panoramic observation-car journey through the UNESCO Albula Railway corridor with Swiss champagne service.'
+    tagline: 'Engineering marvels arching over rugged alpine gorges into sheer rock faces.',
+    description: 'The legendary 65-meter-high curved limestone viaduct towering over the rugged Landwasser gorge, where the Glacier Express disappears seamlessly into a sheer cliffside tunnel. Constructed in 1902 without scaffolding, this UNESCO World Heritage railway structure represents one of the greatest feats of mountain transit ever achieved.',
+    highlights: [
+      'Excellence Class Glacier Express panoramic rail journey',
+      'Private balcony suite in historic St. Moritz palace hotel',
+      'Engadin valley alpine rail pass & guided viaduct trail',
+      'High-altitude thermal spa evening overlooking the peaks'
+    ]
   },
   {
-    id: 5,
-    title: 'Taj Mahal Dawn Reflections',
+    id: 'agra-taj-mahal-dawn',
+    name: 'Taj Mahal Lotus Dawn Reflections',
     location: 'Agra, India',
+    country: 'India',
     region: 'Indian Subcontinent',
     image: g4Img,
-    explanation: 'First light illuminating the translucent white Makrana marble dome and soaring minarets, captured across the tranquil lotus reflecting pools before crowds enter the complex.',
-    insiderNote: 'Private VIP morning entry with an architectural historian, witnessing the marble shift from pale rose to luminous gold.'
+    tagline: 'Translucent white marble luminous against tranquil morning lotus pools.',
+    description: 'First light illuminating the translucent white Makrana marble dome and soaring minarets, captured across the tranquil lotus reflecting pools before crowds enter the complex. Built by Emperor Shah Jahan in memory of Mumtaz Mahal, the monument undergoes subtle chromatic shifts throughout the morning from pale blush to brilliant alabaster.',
+    highlights: [
+      'Private VIP dawn entry before general monument opening',
+      'Accompanied by renowned Mughal architectural historian',
+      'Yamuna river sunset boat perspective behind the mausoleum',
+      'Luxury terrace suite with unobstructed Taj Mahal views'
+    ]
   },
   {
-    id: 6,
-    title: 'Pastel Cliffside Cascades of Positano',
+    id: 'positano-cliffside-cascades',
+    name: 'Positano Pastel Cliffside Cascades',
     location: 'Amalfi Coast, Italy',
+    country: 'Italy',
     region: 'Europe',
     image: g7Img,
-    explanation: 'The vertical village of Positano cascading precipitously down Monte Comune into the cobalt Tyrrhenian Sea, adorned with bougainvillea terraces, terracotta tiles, and pastel facades.',
-    insiderNote: 'Sunset cocktail aperitivo from a private cliffside terrace overlooking the sparkling coastline.'
+    tagline: 'Bougainvillea terraces tumbling down sheer limestone into cobalt seas.',
+    description: 'The vertical village of Positano cascading precipitously down Monte Comune into the cobalt Tyrrhenian Sea, adorned with bougainvillea terraces, terracotta tiles, and pastel facades. Steep stairways and fragrant lemon pergolas weave between ancient fisherman houses transformed into world-class seaside retreats.',
+    highlights: [
+      'Sunset aperitivo from a private cliffside villa terrace',
+      'Amalfi Coast Path of the Gods private trekking guide',
+      'Cliffside Michelin-starred dining overlooking the illuminated bay',
+      'Private vintage Fiat 500 scenic coastal drive'
+    ]
   },
   {
-    id: 7,
-    title: 'Secluded Riva Haven & Tyrrhenian Coves',
+    id: 'capri-riva-secluded-haven',
+    name: 'Capri & Faraglioni Riva Coves',
     location: 'Capri & Amalfi, Italy',
+    country: 'Italy',
     region: 'Europe',
     image: t2Img,
-    explanation: 'A pristine mahogany Riva motorboat moored quietly in a secluded emerald sea cave along the Faraglioni limestone sea stacks, showcasing Italian Dolce Vita maritime elegance.',
-    insiderNote: 'Full-day private wooden boat skipper to secret swimming grottos and beach clubs inaccessible by road.'
+    tagline: 'Handcrafted mahogany yachts moored in emerald grottos under limestone stacks.',
+    description: 'A pristine mahogany Riva motorboat moored quietly in a secluded emerald sea cave along the Faraglioni limestone sea stacks, showcasing Italian Dolce Vita maritime elegance. Accessible only by sea, these hidden grottos offer crystalline waters sheltered from the open Mediterranean swell.',
+    highlights: [
+      'Full-day private classic Riva boat charter with skipper',
+      'Secret swimming grottos and sea cave exploration',
+      'Reserved waterfront table at iconic Capri beach clubs',
+      'Champagne and local Amalfi seafood served on deck'
+    ]
   },
   {
-    id: 8,
-    title: 'Amber Citadel Ramparts & Rajput Architecture',
+    id: 'jaipur-amber-citadel',
+    name: 'Amber Citadel & Aravalli Ridges',
     location: 'Jaipur, Rajasthan, India',
+    country: 'India',
     region: 'Indian Subcontinent',
     image: t4Img,
-    explanation: 'The fortified battlements and ornate red sandstone courtyards of Amer Fort sweeping along the Aravalli hillsides, overlooking the calm waters of Maota Lake.',
-    insiderNote: 'Private twilight tour of the Sheesh Mahal (Mirror Palace) illuminated by flickering oil lamps.'
+    tagline: 'Carved red sandstone fortifications surveying misty Aravalli ridges.',
+    description: 'The fortified battlements and ornate red sandstone courtyards of Amer Fort sweeping along the Aravalli hillsides, overlooking the calm waters of Maota Lake. Blending Hindu and Mughal architectural motifs, the fortress encloses the dazzling Sheesh Mahal (Mirror Palace) where thousands of concave mirrors reflect torchlight into starfields.',
+    highlights: [
+      'Private torchlit evening tour of the Sheesh Mahal',
+      'Sunrise hot air balloon flight over Amber Fort ramparts',
+      'Royal family heritage palace suite stay in Jaipur',
+      'Traditional Rajasthani royal dining with live sitar recital'
+    ]
   },
   {
-    id: 9,
-    title: 'Cerulean Lagoon & Coral Sandbar',
+    id: 'maldives-baa-atoll-lagoon',
+    name: 'Baa Atoll Shallows & Sandbars',
     location: 'Baa Atoll, Maldives',
+    country: 'Maldives',
     region: 'Island Sanctuaries',
     image: t5Img,
-    explanation: 'Pristine cerulean gradients and sugar-soft sandbars framed by warm equatorial shallows, where nurse sharks and manta rays glide gracefully across vibrant coral reefs.',
-    insiderNote: 'Private sandbank breakfast drop-off by traditional Dhoni sailboat in the heart of a UNESCO biosphere reserve.'
+    tagline: 'Sugar-soft sandbars adrift in warm, untouched equatorial shallows.',
+    description: 'Pristine cerulean gradients and sugar-soft sandbars framed by warm equatorial shallows, where nurse sharks and manta rays glide gracefully across vibrant coral reefs. Located within a UNESCO Biosphere Reserve, Hanifaru Bay hosts one of the planet\'s largest gatherings of oceanic manta rays feeding on rich plankton blooms.',
+    highlights: [
+      'Private sandbank breakfast drop-off by traditional Dhoni',
+      'Guided marine biologist snorkel with manta rays in Hanifaru Bay',
+      'Sunset catamaran cruise with dolphin pod encounters',
+      'Under-the-stars private overwater villa dining'
+    ]
   }
 ];
 
@@ -354,13 +417,13 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* 3. Exclusive Visual Perspectives Section */}
+      {/* 3. Exclusive Visual Perspectives Section (Continuation Showcase) */}
       <section className="gallery-perspectives-section">
         <div className="gallery-section-intro">
-          <span className="gallery-section-eyebrow">EXCLUSIVE VISUAL PERSPECTIVES</span>
+          <span className="gallery-section-eyebrow">CONTINUED PERSPECTIVES · UNSEEN HORIZONS</span>
           <h2 className="gallery-section-title">Moments beyond the itinerary.</h2>
           <p className="gallery-section-desc">
-            Captured moments and unseen vantage points not featured in our primary destination guides — each accompanied by the story, geographical wonder, and insider travel context behind the frame.
+            An editorial continuation of captured moments, hidden sanctuaries, and rare vantages around the world — complete with the stories, geographical wonder, and insider travel context behind each frame.
           </p>
         </div>
 
@@ -378,60 +441,71 @@ const Gallery = () => {
             ))}
           </div>
 
-          {/* Exclusive Photo Cards Grid */}
-          <div className="exclusive-photos-grid">
-            {filteredPhotos.map((item) => (
-              <article 
-                key={item.id} 
-                className="exclusive-photo-card"
-                onClick={() => setSelectedPhoto(item)}
-              >
-                <div className="card-media-wrap">
-                  <img src={item.image} alt={item.title} className="card-photo-img" loading="lazy" />
-                  <div className="card-badge-pill">
-                    <span>{item.location}</span>
-                  </div>
-                  <div className="card-hover-indicator">
-                    <span>Inspect Perspective &rarr;</span>
-                  </div>
-                </div>
-
-                <div className="card-body">
-                  <div className="card-meta">
-                    <span className="card-region-tag">{item.region}</span>
-                  </div>
-                  <h3 className="card-photo-title">{item.title}</h3>
-                  <p className="card-explanation">{item.explanation}</p>
-                  
-                  <div className="card-insider-note">
-                    <span className="note-icon">✦</span>
-                    <span className="note-text">{item.insiderNote}</span>
-                  </div>
-
-                  <button 
-                    type="button"
-                    className="card-explore-trigger" 
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedPhoto(item);
-                    }}
+          {/* Alternating Split Showcases (Matching Section Above) */}
+          <div className="destinations-list-container">
+            {filteredPhotos.map((item, idx) => {
+              const isReversed = idx % 2 === 1;
+              return (
+                <div 
+                  key={item.id} 
+                  className={`dest-showcase-row ${isReversed ? 'row-reversed' : ''}`}
+                >
+                  <div 
+                    className="dest-showcase-img-wrap cursor-pointer"
+                    onClick={() => setSelectedPhoto(item)}
+                    title="Click to view full-resolution perspective"
                   >
-                    View Full Perspective &rarr;
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <img src={item.image} alt={item.name} className="dest-showcase-img" />
+                    <div className="dest-showcase-badge">
+                      <span>{item.location}</span>
+                    </div>
+                    <div className="dest-showcase-preview-pill">
+                      <span>🔍 View Perspective</span>
+                    </div>
+                  </div>
 
-          {filteredPhotos.length === 0 && (
-            <div className="no-destinations-found">
-              <h3>No perspectives match this filter.</h3>
-              <p>Explore all available regions to discover more unrecorded vistas.</p>
-              <button onClick={() => setActivePhotoFilter('All')} className="reset-btn">
-                Show All Photos
-              </button>
-            </div>
-          )}
+                  <div className="dest-showcase-content">
+                    <span className="dest-region-tag">{item.region}</span>
+                    <h2 className="dest-title">{item.name}</h2>
+                    <p className="dest-tagline">{item.tagline}</p>
+                    <p className="dest-description">{item.description}</p>
+
+                    <div className="dest-highlights-list">
+                      {item.highlights.map((h, i) => (
+                        <div key={i} className="dest-highlight-item">
+                          <span className="bullet">✦</span>
+                          <span>{h}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="dest-showcase-actions">
+                      <Link to="/contact" className="dest-explore-btn">
+                        Explore {item.name.split('&')[0].trim()} Itinerary &rarr;
+                      </Link>
+                      <button
+                        type="button"
+                        className="dest-preview-action-btn"
+                        onClick={() => setSelectedPhoto(item)}
+                      >
+                        Inspect Story & Photo &rarr;
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {filteredPhotos.length === 0 && (
+              <div className="no-destinations-found">
+                <h3>No perspectives match this filter.</h3>
+                <p>Explore all available regions to discover more unrecorded vistas.</p>
+                <button onClick={() => setActivePhotoFilter('All')} className="reset-btn">
+                  Show All Perspectives
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -455,28 +529,40 @@ const Gallery = () => {
           <div className="lightbox-content-card" onClick={(e) => e.stopPropagation()}>
             <button className="lightbox-close" onClick={() => setSelectedPhoto(null)} aria-label="Close photo preview">✕</button>
             <div className="lightbox-img-column">
-              <img src={selectedPhoto.image} alt={selectedPhoto.title} className="lightbox-main-img" />
+              <img src={selectedPhoto.image} alt={selectedPhoto.name || selectedPhoto.title} className="lightbox-main-img" />
             </div>
             <div className="lightbox-details-column">
               <div className="lightbox-header-tags">
                 <span className="lightbox-loc-badge">{selectedPhoto.location}</span>
                 <span className="lightbox-region-badge">{selectedPhoto.region}</span>
               </div>
-              <h2 className="lightbox-title">{selectedPhoto.title}</h2>
+              <h2 className="lightbox-title">{selectedPhoto.name || selectedPhoto.title}</h2>
+              {selectedPhoto.tagline && (
+                <p className="lightbox-tagline">{selectedPhoto.tagline}</p>
+              )}
               
               <div className="lightbox-explanation-box">
                 <h4 className="box-heading">Perspective & Geographical Context</h4>
-                <p className="lightbox-desc">{selectedPhoto.explanation}</p>
+                <p className="lightbox-desc">{selectedPhoto.description || selectedPhoto.explanation}</p>
               </div>
 
-              <div className="lightbox-insider-box">
-                <h4 className="box-heading">Curated Flybook Insider Experience</h4>
-                <p className="lightbox-insider">{selectedPhoto.insiderNote}</p>
-              </div>
+              {selectedPhoto.highlights && selectedPhoto.highlights.length > 0 && (
+                <div className="lightbox-insider-box">
+                  <h4 className="box-heading">Curated Flybook Insider Experience</h4>
+                  <div className="lightbox-highlights-list">
+                    {selectedPhoto.highlights.map((h, i) => (
+                      <div key={i} className="lightbox-highlight-bullet">
+                        <span className="bullet">✦</span>
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="lightbox-actions">
                 <Link to="/contact" className="lightbox-cta-btn" onClick={() => setSelectedPhoto(null)}>
-                  Inquire About This Destination &rarr;
+                  Inquire About This Itinerary &rarr;
                 </Link>
               </div>
             </div>
