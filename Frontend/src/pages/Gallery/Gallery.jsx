@@ -7,21 +7,21 @@ import d3Img from '../../assets/d3.jpg';
 import d4Img from '../../assets/d4.jpg';
 import d5Img from '../../assets/d5.jpg';
 import d6Img from '../../assets/d6.jpg';
-import g1Img from '../../assets/g1.png';
-import t2Img from '../../assets/t2.jpg';
 import g3Img from '../../assets/g3.png';
-import t4Img from '../../assets/t4.jpg';
-import a1Img from '../../assets/a1.jpg';
-import g4Img from '../../assets/g4.png';
-import g5Img from '../../assets/g5.jpg';
-import t1Img from '../../assets/t1.jpg';
-import g7Img from '../../assets/g7.jpg';
 import g6Img from '../../assets/g6.png';
-import h13Img from '../../assets/h13.png';
 import destUsaImg from '../../assets/dest_usa.jpg';
 import destNetherlandsImg from '../../assets/dest_netherlands.jpg';
+
+// Exclusive Photos (Strictly NOT found in the upper destination cards)
 import gallerySfUsaImg from '../../assets/gallery_sf_usa.jpg';
 import galleryAmsterdamImg from '../../assets/gallery_amsterdam.jpg';
+import h13Img from '../../assets/h13.png';
+import t1Img from '../../assets/t1.jpg';
+import g4Img from '../../assets/g4.png';
+import g7Img from '../../assets/g7.jpg';
+import t2Img from '../../assets/t2.jpg';
+import t4Img from '../../assets/t4.jpg';
+import t5Img from '../../assets/t5.jpg';
 import './Gallery.css';
 
 // 1. Destination Showcase Data
@@ -128,38 +128,98 @@ const destinationList = [
   }
 ];
 
-// 2. Photographic Masonry Data (3 Columns)
+// 2. Exclusive Visual Perspectives Data (Strictly NOT found above)
 const filterCategories = [
   'All',
   'Europe',
   'Americas',
   'Middle East',
-  'Asia',
-  'Nature'
+  'Indian Subcontinent',
+  'Island Sanctuaries'
 ];
 
-const columnOne = [
-  { id: 1, title: 'Manhattan Twilight Skyline', location: 'New York, USA', region: 'Americas', image: destUsaImg },
-  { id: 2, title: 'Amsterdam Canal Ring', location: 'Amsterdam, Netherlands', region: 'Europe', image: destNetherlandsImg },
-  { id: 3, title: 'Amalfi Coast Haven', location: 'Italy', region: 'Europe', image: t2Img },
-  { id: 4, title: 'Arabian Desert Red Dunes', location: 'Dubai, UAE', region: 'Middle East', image: h13Img },
-  { id: 5, title: 'Positano Coastal Vista', location: 'Italy', region: 'Europe', image: g7Img }
-];
-
-const columnTwo = [
-  { id: 6, title: 'Matterhorn Alpine Majesty', location: 'Swiss Alps', region: 'Europe', image: d6Img },
-  { id: 7, title: 'Burj Khalifa Sunset Skyline', location: 'Dubai, UAE', region: 'Middle East', image: g6Img },
-  { id: 8, title: 'Autumn Pagoda Sanctuary', location: 'Kyoto, Japan', region: 'Asia', image: d3Img },
-  { id: 9, title: 'Golden Gate Sunset Vista', location: 'California, USA', region: 'Americas', image: gallerySfUsaImg },
-  { id: 10, title: 'Maldives Overwater Sanctuary', location: 'Maldives', region: 'Asia', image: d5Img }
-];
-
-const columnThree = [
-  { id: 11, title: 'Eiffel Tower at Noon', location: 'Paris, France', region: 'Europe', image: g3Img },
-  { id: 12, title: 'Historic Canals & Townhouses', location: 'Netherlands', region: 'Europe', image: galleryAmsterdamImg },
-  { id: 13, title: 'Taj Mahal Sunrise Reflection', location: 'Agra, India', region: 'Asia', image: g4Img },
-  { id: 14, title: 'Landwasser Mountain Viaduct', location: 'Switzerland', region: 'Europe', image: t1Img },
-  { id: 15, title: 'Amber Citadel Palace', location: 'Rajasthan, India', region: 'Asia', image: t4Img }
+const exclusivePhotos = [
+  {
+    id: 1,
+    title: 'Golden Gate Sunset & Pacific Headlands',
+    location: 'San Francisco, USA',
+    region: 'Americas',
+    image: gallerySfUsaImg,
+    explanation: 'Perched above the Marin Headlands at golden hour, this vantage captures the iconic crimson suspension towers of the Golden Gate Bridge greeting the Pacific swell as coastal fog rolls silently through the strait.',
+    insiderNote: 'Sunset catamaran sail beneath the bridge followed by private hillside wine tasting in the Marin Highlands.'
+  },
+  {
+    id: 2,
+    title: 'Historic Jordaan Canals & Arched Bridges',
+    location: 'Amsterdam, Netherlands',
+    region: 'Europe',
+    image: galleryAmsterdamImg,
+    explanation: 'A peaceful morning scene along the Brouwersgracht canal ring, featuring centuries-old Dutch Renaissance gabled brick merchant houses mirrored across still waterways lined with vintage bicycles and weeping willows.',
+    insiderNote: 'Sunrise wooden salon boat cruise navigating historic locks before the morning rush.'
+  },
+  {
+    id: 3,
+    title: 'Crimson Dunes of the Arabian Desert',
+    location: 'Dubai, UAE',
+    region: 'Middle East',
+    image: h13Img,
+    explanation: "Wind-carved crests of red barchan sand dunes rippling toward the twilight horizon of the Rub' al Khali desert, untouched by city lights and bathed in ambient amber glow.",
+    insiderNote: 'Bespoke desert camel trek ending at a private Bedouin campfire feast beneath the Arabian starlight.'
+  },
+  {
+    id: 4,
+    title: 'Landwasser Mountain Viaduct & Glacier Rail',
+    location: 'Graubünden, Switzerland',
+    region: 'Europe',
+    image: t1Img,
+    explanation: 'The legendary 65-meter-high curved limestone viaduct towering over the rugged Landwasser gorge, where the Glacier Express disappears seamlessly into a sheer cliffside tunnel.',
+    insiderNote: 'Panoramic observation-car journey through the UNESCO Albula Railway corridor with Swiss champagne service.'
+  },
+  {
+    id: 5,
+    title: 'Taj Mahal Dawn Reflections',
+    location: 'Agra, India',
+    region: 'Indian Subcontinent',
+    image: g4Img,
+    explanation: 'First light illuminating the translucent white Makrana marble dome and soaring minarets, captured across the tranquil lotus reflecting pools before crowds enter the complex.',
+    insiderNote: 'Private VIP morning entry with an architectural historian, witnessing the marble shift from pale rose to luminous gold.'
+  },
+  {
+    id: 6,
+    title: 'Pastel Cliffside Cascades of Positano',
+    location: 'Amalfi Coast, Italy',
+    region: 'Europe',
+    image: g7Img,
+    explanation: 'The vertical village of Positano cascading precipitously down Monte Comune into the cobalt Tyrrhenian Sea, adorned with bougainvillea terraces, terracotta tiles, and pastel facades.',
+    insiderNote: 'Sunset cocktail aperitivo from a private cliffside terrace overlooking the sparkling coastline.'
+  },
+  {
+    id: 7,
+    title: 'Secluded Riva Haven & Tyrrhenian Coves',
+    location: 'Capri & Amalfi, Italy',
+    region: 'Europe',
+    image: t2Img,
+    explanation: 'A pristine mahogany Riva motorboat moored quietly in a secluded emerald sea cave along the Faraglioni limestone sea stacks, showcasing Italian Dolce Vita maritime elegance.',
+    insiderNote: 'Full-day private wooden boat skipper to secret swimming grottos and beach clubs inaccessible by road.'
+  },
+  {
+    id: 8,
+    title: 'Amber Citadel Ramparts & Rajput Architecture',
+    location: 'Jaipur, Rajasthan, India',
+    region: 'Indian Subcontinent',
+    image: t4Img,
+    explanation: 'The fortified battlements and ornate red sandstone courtyards of Amer Fort sweeping along the Aravalli hillsides, overlooking the calm waters of Maota Lake.',
+    insiderNote: 'Private twilight tour of the Sheesh Mahal (Mirror Palace) illuminated by flickering oil lamps.'
+  },
+  {
+    id: 9,
+    title: 'Cerulean Lagoon & Coral Sandbar',
+    location: 'Baa Atoll, Maldives',
+    region: 'Island Sanctuaries',
+    image: t5Img,
+    explanation: 'Pristine cerulean gradients and sugar-soft sandbars framed by warm equatorial shallows, where nurse sharks and manta rays glide gracefully across vibrant coral reefs.',
+    insiderNote: 'Private sandbank breakfast drop-off by traditional Dhoni sailboat in the heart of a UNESCO biosphere reserve.'
+  }
 ];
 
 const Gallery = () => {
@@ -167,7 +227,7 @@ const Gallery = () => {
   const [activeRegion, setActiveRegion] = useState('All Regions');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Photo Gallery state
+  // Exclusive Photo Gallery state
   const [activePhotoFilter, setActivePhotoFilter] = useState('All');
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
@@ -187,18 +247,10 @@ const Gallery = () => {
     return matchesRegion && matchesSearch;
   });
 
-  // Filter Photo Masonry
-  const filterList = (list) => {
-    if (activePhotoFilter === 'All') return list;
-    if (activePhotoFilter === 'Nature') {
-      return list.filter(i => ['Maldives', 'Swiss Alps', 'Switzerland', 'Dubai, UAE', 'Italy'].includes(i.location));
-    }
-    return list.filter(i => i.region === activePhotoFilter);
-  };
-
-  const col1Filtered = filterList(columnOne);
-  const col2Filtered = filterList(columnTwo);
-  const col3Filtered = filterList(columnThree);
+  // Filter Exclusive Photos
+  const filteredPhotos = activePhotoFilter === 'All'
+    ? exclusivePhotos
+    : exclusivePhotos.filter(item => item.region === activePhotoFilter);
 
   return (
     <div className="gallery-page">
@@ -302,13 +354,13 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* 3. Photographic Masonry Gallery Section */}
-      <section className="gallery-masonry-section">
+      {/* 3. Exclusive Visual Perspectives Section */}
+      <section className="gallery-perspectives-section">
         <div className="gallery-section-intro">
-          <span className="gallery-section-eyebrow">PHOTOGRAPHIC ARCHIVE</span>
-          <h2 className="gallery-section-title">Moments from the journey.</h2>
+          <span className="gallery-section-eyebrow">EXCLUSIVE VISUAL PERSPECTIVES</span>
+          <h2 className="gallery-section-title">Moments beyond the itinerary.</h2>
           <p className="gallery-section-desc">
-            A curated photographic collection of quiet dawns, dramatic horizons, and bespoke journeys around the globe.
+            Captured moments and unseen vantage points not featured in our primary destination guides — each accompanied by the story, geographical wonder, and insider travel context behind the frame.
           </p>
         </div>
 
@@ -326,56 +378,60 @@ const Gallery = () => {
             ))}
           </div>
 
-          {/* 3-Column Masonry Grid */}
-          <div className="gallery-columns-grid">
-            <div className="gallery-column">
-              {col1Filtered.map(item => (
-                <div 
-                  key={item.id} 
-                  className="gallery-photo-card"
-                  onClick={() => setSelectedPhoto(item)}
-                >
-                  <img src={item.image} alt={item.title} className="gallery-photo-img" />
-                  <div className="gallery-photo-overlay">
-                    <span className="gallery-photo-loc">{item.location}</span>
-                    <h4 className="gallery-photo-title">{item.title}</h4>
+          {/* Exclusive Photo Cards Grid */}
+          <div className="exclusive-photos-grid">
+            {filteredPhotos.map((item) => (
+              <article 
+                key={item.id} 
+                className="exclusive-photo-card"
+                onClick={() => setSelectedPhoto(item)}
+              >
+                <div className="card-media-wrap">
+                  <img src={item.image} alt={item.title} className="card-photo-img" loading="lazy" />
+                  <div className="card-badge-pill">
+                    <span>{item.location}</span>
+                  </div>
+                  <div className="card-hover-indicator">
+                    <span>Inspect Perspective &rarr;</span>
                   </div>
                 </div>
-              ))}
-            </div>
 
-            <div className="gallery-column">
-              {col2Filtered.map(item => (
-                <div 
-                  key={item.id} 
-                  className="gallery-photo-card"
-                  onClick={() => setSelectedPhoto(item)}
-                >
-                  <img src={item.image} alt={item.title} className="gallery-photo-img" />
-                  <div className="gallery-photo-overlay">
-                    <span className="gallery-photo-loc">{item.location}</span>
-                    <h4 className="gallery-photo-title">{item.title}</h4>
+                <div className="card-body">
+                  <div className="card-meta">
+                    <span className="card-region-tag">{item.region}</span>
                   </div>
-                </div>
-              ))}
-            </div>
+                  <h3 className="card-photo-title">{item.title}</h3>
+                  <p className="card-explanation">{item.explanation}</p>
+                  
+                  <div className="card-insider-note">
+                    <span className="note-icon">✦</span>
+                    <span className="note-text">{item.insiderNote}</span>
+                  </div>
 
-            <div className="gallery-column">
-              {col3Filtered.map(item => (
-                <div 
-                  key={item.id} 
-                  className="gallery-photo-card"
-                  onClick={() => setSelectedPhoto(item)}
-                >
-                  <img src={item.image} alt={item.title} className="gallery-photo-img" />
-                  <div className="gallery-photo-overlay">
-                    <span className="gallery-photo-loc">{item.location}</span>
-                    <h4 className="gallery-photo-title">{item.title}</h4>
-                  </div>
+                  <button 
+                    type="button"
+                    className="card-explore-trigger" 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedPhoto(item);
+                    }}
+                  >
+                    View Full Perspective &rarr;
+                  </button>
                 </div>
-              ))}
-            </div>
+              </article>
+            ))}
           </div>
+
+          {filteredPhotos.length === 0 && (
+            <div className="no-destinations-found">
+              <h3>No perspectives match this filter.</h3>
+              <p>Explore all available regions to discover more unrecorded vistas.</p>
+              <button onClick={() => setActivePhotoFilter('All')} className="reset-btn">
+                Show All Photos
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -393,15 +449,36 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* 5. Lightbox Modal */}
+      {/* 5. Enhanced Lightbox Modal */}
       {selectedPhoto && (
         <div className="gallery-lightbox-modal" onClick={() => setSelectedPhoto(null)}>
-          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+          <div className="lightbox-content-card" onClick={(e) => e.stopPropagation()}>
             <button className="lightbox-close" onClick={() => setSelectedPhoto(null)} aria-label="Close photo preview">✕</button>
-            <img src={selectedPhoto.image} alt={selectedPhoto.title} className="lightbox-img" />
-            <div className="lightbox-caption">
-              <span className="lightbox-loc">{selectedPhoto.location}</span>
-              <h3>{selectedPhoto.title}</h3>
+            <div className="lightbox-img-column">
+              <img src={selectedPhoto.image} alt={selectedPhoto.title} className="lightbox-main-img" />
+            </div>
+            <div className="lightbox-details-column">
+              <div className="lightbox-header-tags">
+                <span className="lightbox-loc-badge">{selectedPhoto.location}</span>
+                <span className="lightbox-region-badge">{selectedPhoto.region}</span>
+              </div>
+              <h2 className="lightbox-title">{selectedPhoto.title}</h2>
+              
+              <div className="lightbox-explanation-box">
+                <h4 className="box-heading">Perspective & Geographical Context</h4>
+                <p className="lightbox-desc">{selectedPhoto.explanation}</p>
+              </div>
+
+              <div className="lightbox-insider-box">
+                <h4 className="box-heading">Curated Flybook Insider Experience</h4>
+                <p className="lightbox-insider">{selectedPhoto.insiderNote}</p>
+              </div>
+
+              <div className="lightbox-actions">
+                <Link to="/contact" className="lightbox-cta-btn" onClick={() => setSelectedPhoto(null)}>
+                  Inquire About This Destination &rarr;
+                </Link>
+              </div>
             </div>
           </div>
         </div>
