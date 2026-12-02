@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { 
   MdDashboard, 
   MdOutlineExplore, 
@@ -8,6 +8,7 @@ import {
   MdOutlineTravelExplore,
   MdClose
 } from 'react-icons/md';
+import FlybookLogo from '../../../components/Common/FlybookLogo';
 
 const AdminSidebar = ({ activeTab, setActiveTab, newCount, isOpen, onClose }) => {
   return (
@@ -17,14 +18,9 @@ const AdminSidebar = ({ activeTab, setActiveTab, newCount, isOpen, onClose }) =>
       
       <aside className={`admin-sidebar ${isOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-header">
-          <Link to="/admin" className="admin-brand-link">
-            <div className="admin-brand-badge">
-              <span>F</span>
-            </div>
-            <div className="admin-brand-text">
-              <h2>Flybook</h2>
-              <span>ADMIN PORTAL</span>
-            </div>
+          <Link to="/admin" className="admin-brand-link" title="Flybook Admin Portal" onClick={onClose}>
+            <FlybookLogo variant="transparent" height={54} />
+            <span className="admin-portal-badge">ADMIN PORTAL</span>
           </Link>
           <button className="admin-sidebar-close" onClick={onClose} aria-label="Close Sidebar">
             <MdClose />

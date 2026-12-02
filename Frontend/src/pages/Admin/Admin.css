@@ -32,7 +32,7 @@
 }
 
 .admin-sidebar-header {
-  padding: 24px 22px;
+  padding: 20px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,42 +41,19 @@
 
 .admin-brand-link {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   text-decoration: none;
 }
 
-.admin-brand-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #e88024, #f59e0b);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(232, 128, 36, 0.3);
-}
-
-.admin-brand-text h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.1;
-  letter-spacing: -0.2px;
-}
-
-.admin-brand-text span {
+.admin-portal-badge {
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 2px;
   color: #e88024;
   text-transform: uppercase;
+  padding-left: 2px;
 }
 
 .admin-sidebar-close {
