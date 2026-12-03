@@ -3,7 +3,6 @@ import {
   MdSearch, 
   MdOutlineFileDownload, 
   MdRefresh, 
-  MdNotificationsNone,
   MdMenu 
 } from 'react-icons/md';
 
@@ -12,7 +11,6 @@ const AdminHeader = ({
   setSearchTerm, 
   onExport, 
   onRefresh, 
-  newCount,
   onOpenMobileMenu 
 }) => {
   return (
@@ -44,13 +42,6 @@ const AdminHeader = ({
       </div>
 
       <div className="admin-header-right">
-        {newCount > 0 && (
-          <div className="admin-alert-pill" title={`${newCount} new enquiries awaiting review`}>
-            <span className="alert-dot"></span>
-            <span>{newCount} New Requests</span>
-          </div>
-        )}
-
         <button 
           className="admin-action-btn refresh-btn" 
           onClick={onRefresh} 

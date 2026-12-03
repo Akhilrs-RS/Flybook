@@ -114,7 +114,6 @@ const Admin = () => {
           setSearchTerm={setSearchTerm}
           onExport={handleExportCSV}
           onRefresh={loadEnquiries}
-          newCount={newEnquiriesCount}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 

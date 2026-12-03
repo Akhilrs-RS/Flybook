@@ -299,28 +299,6 @@
   gap: 12px;
 }
 
-.admin-alert-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #fff7ed;
-  border: 1px solid #ffedd5;
-  color: #c2410c;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.alert-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ea580c;
-  display: inline-block;
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
-}
-
 .admin-action-btn {
   display: inline-flex;
   align-items: center;

@@ -15,7 +15,7 @@ const servicesList = [
     title: 'Flight Tickets & Aviation',
     desc: 'Best-fare domestic and international flight ticketing, business routing, seat allocation, and priority baggage concierge.',
     image: t1Img,
-    link: '/attestation'
+    link: '/#flight-search'
   },
   {
     num: '02',
@@ -31,7 +31,7 @@ const servicesList = [
     title: 'Visa & Passport Assistance',
     desc: 'Specialized visit visa processing for UAE, Bahrain, Saudi Arabia, Australia, and 50+ countries, with end-to-end passport issuance and renewal assistance.',
     image: d5Img,
-    link: '/attestation'
+    link: '/visit-visa'
   }
 ];
 
@@ -40,25 +40,33 @@ const focusAreas = [
     icon: '✈️',
     tag: 'AIR TICKETING',
     title: 'Flight Tickets',
-    desc: 'Domestic & international flight reservations with instant PNR, best fare discovery, and rescheduling support.'
+    desc: 'Domestic & international flight reservations with instant PNR, best fare discovery, and rescheduling support.',
+    link: '/#flight-search',
+    ctaLabel: 'Search Flights'
   },
   {
     icon: '🚆',
     tag: 'RAIL RESERVATION',
     title: 'Train Tickets',
-    desc: 'Hassle-free train ticket bookings, Tatkal reservations, confirmed berth assistance, and scenic rail journeys.'
+    desc: 'Hassle-free train ticket bookings, Tatkal reservations, confirmed berth assistance, and scenic rail journeys.',
+    link: '/train-tickets',
+    ctaLabel: 'Explore Rail Ticketing'
   },
   {
     icon: '🛂',
     tag: 'DOCUMENTATION',
     title: 'Passport Assistance',
-    desc: 'End-to-end guidance for fresh passport applications, renewals, Tatkal appointments, and document verification.'
+    desc: 'End-to-end guidance for fresh passport applications, renewals, Tatkal appointments, and document verification.',
+    link: '/passport-assistance',
+    ctaLabel: 'Explore Passport Guide'
   },
   {
     icon: '🌐',
     tag: 'VISA SPECIALISTS',
     title: 'Visit Visa Services',
     desc: 'Express visit and tourist visa processing with guaranteed documentation compliance and embassy coordination.',
+    link: '/visit-visa',
+    ctaLabel: 'Explore Visit Visas',
     countries: [
       { name: 'UAE', flag: '🇦🇪' },
       { name: 'Bahrain', flag: '🇧🇭' },
@@ -73,6 +81,7 @@ const focusAreas = [
     title: 'Certificate Attestation Services',
     desc: 'Authorized certificate authentication covering Educational, Commercial, NORKA (Kerala), State HRD, Home Department, and Mantralaya (Mumbai).',
     link: '/certificate-attestation',
+    ctaLabel: 'Explore Attestation',
     countries: [
       { name: 'State HRD & NORKA', flag: '🇮🇳' },
       { name: 'Mantralaya Mumbai', flag: '🏛️' },
@@ -113,7 +122,7 @@ const Services = () => {
 
           <div className="services-focus-grid">
             {focusAreas.map((item, idx) => (
-              <div key={idx} className="services-focus-card">
+              <Link key={idx} to={item.link} className="services-focus-card">
                 <div className="focus-card-top">
                   <span className="focus-card-icon">{item.icon}</span>
                   <span className="focus-card-tag">{item.tag}</span>
@@ -130,20 +139,10 @@ const Services = () => {
                     ))}
                   </div>
                 )}
-                {item.link ? (
-                  <Link to={item.link} className="focus-card-link">
-                    Explore Services &rarr;
-                  </Link>
-                ) : item.tag === 'VISA SPECIALISTS' || item.tag === 'DOCUMENTATION' || item.tag === 'AIR TICKETING' ? (
-                  <Link to="/attestation" className="focus-card-link">
-                    Learn More Guide &rarr;
-                  </Link>
-                ) : (
-                  <Link to="/contact" className="focus-card-link">
-                    Inquire Now &rarr;
-                  </Link>
-                )}
-              </div>
+                <span className="focus-card-link">
+                  {item.ctaLabel} &rarr;
+                </span>
+              </Link>
             ))}
           </div>
         </div>

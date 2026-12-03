@@ -306,6 +306,9 @@
   transition: all 0.3s ease;
   position: relative;
   backdrop-filter: blur(8px);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .services-focus-card:hover {
@@ -313,6 +316,11 @@
   border-color: rgba(223, 183, 108, 0.5);
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.services-focus-card:focus-visible {
+  outline: 2px solid #dfb76c;
+  outline-offset: 3px;
 }
 
 .focus-card-top {
@@ -401,6 +409,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.services-focus-card:hover .focus-card-link,
 .focus-card-link:hover {
   color: #ffffff;
   transform: translateX(4px);

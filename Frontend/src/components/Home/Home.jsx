@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import FlightSearchWidget from '../FlightSearchWidget/FlightSearchWidget';
 import FeaturedDestinations from '../FeaturedDestinations/FeaturedDestinations';
 import ConciergeServices from '../ConciergeServices/ConciergeServices';
@@ -19,9 +19,27 @@ import h3Img from '../../assets/h3.png';
 let hasPlayedHeroIntro = false;
 
 const Home = () => {
-  const [videoActive, setVideoActive] = useState(hasPlayedHeroIntro);
+  const location = useLocation();
+  const isFlightSearchJump = location.hash === '#flight-search';
+  if (isFlightSearchJump) {
+    hasPlayedHeroIntro = true;
+  }
+
+  const [videoActive, setVideoActive] = useState(hasPlayedHeroIntro || isFlightSearchJump);
 
   useEffect(() => {
+    if (location.hash === '#flight-search') {
+      hasPlayedHeroIntro = true;
+      setVideoActive(true);
+      const scrollTimer = setTimeout(() => {
+        const el = document.getElementById('flight-search');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
+      return () => clearTimeout(scrollTimer);
+    }
+
     // If the animation has already played in this browser session, skip immediately
     if (hasPlayedHeroIntro) {
       setVideoActive(true);
@@ -34,7 +52,7 @@ const Home = () => {
       hasPlayedHeroIntro = true;
     }, 4600);
     return () => clearTimeout(timer);
-  }, []);
+  }, [location.hash]);
 
   return (
     <div className="home-container">
@@ -94,6 +112,7 @@ const Home = () => {
 
         {/* Last Section of First Page: Flight Search Section (Revealed with Looping Video) */}
         <div 
+          id="flight-search"
           className={`hero-flight-search-wrapper ${videoActive ? 'visible' : ''}`}
           onClick={(e) => e.stopPropagation()}
         >
