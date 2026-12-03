@@ -1,89 +1,163 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchLiveFlightOffers } from '../../services/flightApiService';
 import FlightResultsDashboard from '../FlightResults/FlightResultsDashboard';
 import './FlightSearchWidget.css';
 
-const popularDestinations = [
-  'Dubai (DXB)',
-  'London (LHR)',
-  'Singapore (SIN)',
-  'Riyadh (RUH)',
-  'Male (MLE)',
-  'Bangkok (BKK)',
-  'Delhi (DEL)'
+const AIRPORT_SUGGESTIONS = [
+  'TRV - Trivandrum',
+  'COK - Kochi',
+  'DEL - New Delhi',
+  'BOM - Mumbai',
+  'BLR - Bengaluru',
+  'MAA - Chennai',
+  'DXB - Dubai',
+  'AUH - Abu Dhabi',
+  'DOH - Doha',
+  'RUH - Riyadh',
+  'SIN - Singapore',
+  'LHR - London',
+  'MLE - Male'
 ];
+
+const SPECIAL_FARES = [
+  'Student',
+  'Senior Citizen',
+  'Armed Forces',
+  'Doctors & Nurses'
+];
+
+const CABIN_CLASSES = ['Economy', 'Premium Economy', 'Business', 'First Class'];
+
+const formatShortDate = (isoDate) => {
+  if (!isoDate) return '';
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (Number.isNaN(d.getTime())) return isoDate;
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${days[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')} ${months[d.getMonth()]}`;
+};
 
 const FlightSearchWidget = ({ variant = 'default' }) => {
   const todayStr = new Date().toISOString().split('T')[0];
 
-  // State for search fields - Unfilled clean default state
-  const [tripType, setTripType] = useState('Return');
-  const [showTripMenu, setShowTripMenu] = useState(false);
-  const [bags, setBags] = useState('Bags');
-  const [showBagsMenu, setShowBagsMenu] = useState(false);
-
+  // State - Clean unfilled defaults (no prefilled data)
+  const [tripType, setTripType] = useState('One Way');
   const [fromLoc, setFromLoc] = useState('');
   const [toLoc, setToLoc] = useState('');
   const [departDate, setDepartDate] = useState('');
   const [returnDate, setReturnDate] = useState('');
-  const [travellers, setTravellers] = useState('');
 
-  // Checkbox states - Streamlined to only Direct flights and Nearby airports
-  const [directOnly, setDirectOnly] = useState(false);
-  const [nearbyAirports, setNearbyAirports] = useState(false);
+  // Travellers & Class state
+  const [travellersConfigured, setTravellersConfigured] = useState(false);
+  const [adults, setAdults] = useState(1);
+  const [children, setChildren] = useState(0);
+  const [infants, setInfants] = useState(0);
+  const [cabinClass, setCabinClass] = useState('Economy');
 
-  // Validation & Search state
-  const [fromInputError, setFromInputError] = useState(false);
-  const [toInputError, setToInputError] = useState(false);
-  const [departDateError, setDepartDateError] = useState(false);
-  const [returnDateError, setReturnDateError] = useState(false);
+  // Interactive popovers
+  const [activeField, setActiveField] = useState(null); // 'from' | 'to' | 'travellers' | null
 
+  // Special fares & Free Cancellation
+  const [specialFare, setSpecialFare] = useState('');
+  const [freeCancellation, setFreeCancellation] = useState(false);
+
+  // Validation states
+  const [fromError, setFromError] = useState(false);
+  const [toError, setToError] = useState(false);
+  const [departError, setDepartError] = useState(false);
+  const [returnError, setReturnError] = useState(false);
+
+  // Results state
   const [searchCriteria, setSearchCriteria] = useState(null);
   const [flightOffers, setFlightOffers] = useState([]);
   const [isLoadingFlights, setIsLoadingFlights] = useState(false);
   const [searchPerformed, setSearchPerformed] = useState(false);
 
-  // Swap From and To
+  const widgetRef = useRef(null);
+  const departInputRef = useRef(null);
+  const returnInputRef = useRef(null);
+
+  // Close popovers on outside click
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (widgetRef.current && !widgetRef.current.contains(e.target)) {
+        setActiveField(null);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
+
+  const totalTravellers = adults + children + infants;
+  const travellersSummary = `${totalTravellers} ${totalTravellers === 1 ? 'Traveller' : 'Travellers'}, ${cabinClass}`;
+
   const handleSwap = (e) => {
     e.stopPropagation();
-    const temp = fromLoc;
+    const prevFrom = fromLoc;
     setFromLoc(toLoc);
-    setToLoc(temp);
-    if (toLoc) setFromInputError(false);
-    if (temp) setToInputError(false);
+    setToLoc(prevFrom);
+    if (toLoc) setFromError(false);
+    if (prevFrom) setToError(false);
+  };
+
+  const openDatePicker = (inputRef) => {
+    setActiveField(null);
+    if (inputRef.current) {
+      if (typeof inputRef.current.showPicker === 'function') {
+        try {
+          inputRef.current.showPicker();
+        } catch {
+          inputRef.current.focus();
+        }
+      } else {
+        inputRef.current.focus();
+      }
+    }
+  };
+
+  const handleReturnClick = () => {
+    if (tripType === 'One Way') {
+      setTripType('Round Trip');
+      setTimeout(() => openDatePicker(returnInputRef), 40);
+    } else {
+      openDatePicker(returnInputRef);
+    }
   };
 
   const handleSearch = async (e) => {
     e.preventDefault();
+    setActiveField(null);
     let hasError = false;
 
     if (!fromLoc.trim()) {
-      setFromInputError(true);
+      setFromError(true);
       hasError = true;
     } else {
-      setFromInputError(false);
+      setFromError(false);
     }
 
     if (!toLoc.trim()) {
-      setToInputError(true);
+      setToError(true);
       hasError = true;
     } else {
-      setToInputError(false);
+      setToError(false);
     }
 
     if (!departDate) {
-      setDepartDateError(true);
+      setDepartError(true);
       hasError = true;
     } else {
-      setDepartDateError(false);
+      setDepartError(false);
     }
 
-    if (tripType !== 'One way' && !returnDate) {
-      setReturnDateError(true);
+    if (tripType === 'Round Trip' && !returnDate) {
+      setReturnError(true);
       hasError = true;
     } else {
-      setReturnDateError(false);
+      setReturnError(false);
     }
 
     if (hasError) return;
@@ -95,11 +169,11 @@ const FlightSearchWidget = ({ variant = 'default' }) => {
       fromLoc: fromLoc.trim(),
       toLoc: toLoc.trim(),
       departDate,
-      returnDate: tripType === 'One way' ? '' : returnDate,
-      tripType,
-      directOnly,
-      nearbyAirports,
-      travellers: travellers.trim() || '1 Adult, Economy',
+      returnDate: tripType === 'One Way' ? '' : returnDate,
+      tripType: tripType === 'One Way' ? 'One way' : 'Return',
+      travellers: travellersSummary,
+      specialFare: specialFare || null,
+      freeCancellation,
       currency: 'INR'
     };
     setSearchCriteria(criteria);
@@ -115,242 +189,446 @@ const FlightSearchWidget = ({ variant = 'default' }) => {
     }
   };
 
+  const filterSuggestions = (query) => {
+    const q = query.toLowerCase().trim();
+    if (!q) return AIRPORT_SUGGESTIONS.slice(0, 6);
+    return AIRPORT_SUGGESTIONS.filter((a) => a.toLowerCase().includes(q)).slice(0, 6);
+  };
+
   return (
-    <section className={`flight-search-section ${variant === 'hero' ? 'hero-variant' : ''}`}>
+    <section
+      ref={widgetRef}
+      className={`flight-search-section ${variant === 'hero' ? 'hero-variant' : ''}`}
+    >
       <div className="flight-search-container">
-        
-        {/* Main Heading */}
-        <div className="flight-search-header-row">
-          <div>
-            <h2 className="flight-search-heading">
-              Millions of cheap flights. One simple search.
-            </h2>
-            <p className="flight-search-subheading">
-              Search and compare real-time airline fares & schedules across hundreds of carriers with Flybook.
-            </p>
-          </div>
-        </div>
+        <div className="fsw-glass-card">
+          {/* 1. Top Bar: One Way / Round Trip Pills + 24x7 Customer Support */}
+          <div className="fsw-card-top-row">
+            <div className="fsw-trip-pills">
+              {['One Way', 'Round Trip'].map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  className={`fsw-trip-pill ${tripType === type ? 'active' : ''}`}
+                  onClick={() => {
+                    setTripType(type);
+                    if (type === 'One Way') setReturnError(false);
+                  }}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
 
-        {/* Top Dropdown Pills */}
-        <div className="flight-search-top-pills">
-          
-          {/* Trip Type Dropdown */}
-          <div className="fsw-pill-wrapper">
-            <button 
-              type="button" 
-              className="fsw-pill-btn"
-              onClick={() => {
-                setShowTripMenu(!showTripMenu);
-                setShowBagsMenu(false);
-              }}
-            >
-              <span>{tripType}</span>
-              <svg className="fsw-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {showTripMenu && (
-              <div className="fsw-dropdown-menu">
-                {['Return', 'One way', 'Multi-city'].map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    className={`fsw-dropdown-item ${tripType === type ? 'active' : ''}`}
-                    onClick={() => {
-                      setTripType(type);
-                      setShowTripMenu(false);
-                    }}
-                  >
-                    {type}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Bags Dropdown */}
-          <div className="fsw-pill-wrapper">
-            <button 
-              type="button" 
-              className="fsw-pill-btn"
-              onClick={() => {
-                setShowBagsMenu(!showBagsMenu);
-                setShowTripMenu(false);
-              }}
-            >
-              <span>{bags}</span>
-              <svg className="fsw-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
-                <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {showBagsMenu && (
-              <div className="fsw-dropdown-menu">
-                {['Cabin bag only', '1 checked bag', '2+ checked bags'].map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    className="fsw-dropdown-item"
-                    onClick={() => {
-                      setBags(opt);
-                      setShowBagsMenu(false);
-                    }}
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-        </div>
-
-        {/* Main 5-Cell Search Bar Row */}
-        <form className="fsw-search-form" onSubmit={handleSearch}>
-          <div className={`fsw-bar-wrapper ${fromInputError || toInputError || departDateError || returnDateError ? 'has-error' : ''}`}>
-            
-            {/* Segment 1: From */}
-            <div className={`fsw-cell fsw-from-cell ${fromInputError ? 'cell-error' : ''}`}>
-              <span className="fsw-cell-label">
-                From {fromInputError && <span className="label-error-text">— Enter origin</span>}
-              </span>
-              <input
-                type="text"
-                className={`fsw-cell-input ${fromInputError ? 'input-error' : ''}`}
-                value={fromLoc}
-                onChange={(e) => {
-                  setFromLoc(e.target.value);
-                  if (e.target.value.trim()) setFromInputError(false);
-                }}
-                placeholder="Where from? (e.g. TRV, Kochi, London)"
-              />
-
-              {/* Floating Circular Swap Button */}
-              <button
-                type="button"
-                className="fsw-swap-btn"
-                onClick={handleSwap}
-                title="Swap departure and arrival"
-                aria-label="Swap departure and arrival"
+            <Link to="/contact" className="fsw-support-link" title="Contact 24x7 Travel Support">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M8 7h12m0 0l-4-4m4 4l-4 4m-8 6H4m0 0l4 4m-4-4l4-4" />
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+              </svg>
+              <span>24x7 Customer Support</span>
+            </Link>
+          </div>
+
+          {/* 2. Connected 5-Segment Search Bar + Search > Button */}
+          <form className="fsw-search-form" onSubmit={handleSearch}>
+            <div className="fsw-segments-bar">
+              {/* Segment 1: From */}
+              <div
+                className={`fsw-segment fsw-seg-from ${fromError ? 'seg-error' : ''}`}
+                onClick={() => setActiveField('from')}
+              >
+                {(fromLoc || activeField === 'from' || fromError) && (
+                  <span className="fsw-seg-label">
+                    From {fromError && <span className="fsw-err-msg">• Required</span>}
+                  </span>
+                )}
+                <input
+                  type="text"
+                  className="fsw-seg-input"
+                  value={fromLoc}
+                  placeholder={activeField === 'from' ? 'City or Airport (e.g. TRV)' : 'From'}
+                  onFocus={() => setActiveField('from')}
+                  onChange={(e) => {
+                    setFromLoc(e.target.value);
+                    if (e.target.value.trim()) setFromError(false);
+                  }}
+                />
+
+                {activeField === 'from' && (
+                  <div className="fsw-popover-menu" onClick={(e) => e.stopPropagation()}>
+                    {filterSuggestions(fromLoc).map((airport) => (
+                      <button
+                        key={airport}
+                        type="button"
+                        className="fsw-popover-item"
+                        onClick={() => {
+                          setFromLoc(airport);
+                          setFromError(false);
+                          setActiveField('to');
+                        }}
+                      >
+                        <span className="fsw-ap-icon">✈</span>
+                        <span>{airport}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Floating Circular Swap Button */}
+                <button
+                  type="button"
+                  className="fsw-swap-circle"
+                  onClick={handleSwap}
+                  aria-label="Swap departure and destination"
+                  title="Swap cities"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Segment 2: To */}
+              <div
+                className={`fsw-segment fsw-seg-to ${toError ? 'seg-error' : ''}`}
+                onClick={() => setActiveField('to')}
+              >
+                {(toLoc || activeField === 'to' || toError) && (
+                  <span className="fsw-seg-label">
+                    To {toError && <span className="fsw-err-msg">• Required</span>}
+                  </span>
+                )}
+                <input
+                  type="text"
+                  className="fsw-seg-input"
+                  value={toLoc}
+                  placeholder={activeField === 'to' ? 'City or Airport (e.g. DXB)' : 'To'}
+                  onFocus={() => setActiveField('to')}
+                  onChange={(e) => {
+                    setToLoc(e.target.value);
+                    if (e.target.value.trim()) setToError(false);
+                  }}
+                />
+
+                {activeField === 'to' && (
+                  <div className="fsw-popover-menu" onClick={(e) => e.stopPropagation()}>
+                    {filterSuggestions(toLoc).map((airport) => (
+                      <button
+                        key={airport}
+                        type="button"
+                        className="fsw-popover-item"
+                        onClick={() => {
+                          setToLoc(airport);
+                          setToError(false);
+                          setActiveField(null);
+                        }}
+                      >
+                        <span className="fsw-ap-icon">✈</span>
+                        <span>{airport}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Segment 3: Departure */}
+              <div
+                className={`fsw-segment fsw-seg-date ${departError ? 'seg-error' : ''}`}
+                onClick={() => openDatePicker(departInputRef)}
+              >
+                {(departDate || departError) ? (
+                  <>
+                    <span className="fsw-seg-label">
+                      Departure {departError && <span className="fsw-err-msg">• Select</span>}
+                    </span>
+                    <span className="fsw-seg-value">
+                      {departDate ? formatShortDate(departDate) : 'Select date'}
+                    </span>
+                  </>
+                ) : (
+                  <span className="fsw-seg-placeholder">Departure</span>
+                )}
+                <input
+                  ref={departInputRef}
+                  type="date"
+                  min={todayStr}
+                  value={departDate}
+                  aria-label="Departure Date"
+                  className="fsw-hidden-date"
+                  onChange={(e) => {
+                    setDepartDate(e.target.value);
+                    if (e.target.value) setDepartError(false);
+                  }}
+                />
+              </div>
+
+              {/* Segment 4: Return */}
+              <div
+                className={`fsw-segment fsw-seg-date ${returnError ? 'seg-error' : ''}`}
+                onClick={handleReturnClick}
+              >
+                {tripType === 'Round Trip' && (returnDate || returnError) ? (
+                  <>
+                    <span className="fsw-seg-label">
+                      Return {returnError && <span className="fsw-err-msg">• Select</span>}
+                    </span>
+                    <span className="fsw-seg-value">
+                      {returnDate ? formatShortDate(returnDate) : 'Select date'}
+                    </span>
+                  </>
+                ) : (
+                  <span className="fsw-seg-placeholder">Return</span>
+                )}
+                <input
+                  ref={returnInputRef}
+                  type="date"
+                  min={departDate || todayStr}
+                  value={tripType === 'Round Trip' ? returnDate : ''}
+                  aria-label="Return Date"
+                  className="fsw-hidden-date"
+                  onChange={(e) => {
+                    if (tripType === 'One Way') setTripType('Round Trip');
+                    setReturnDate(e.target.value);
+                    if (e.target.value) setReturnError(false);
+                  }}
+                />
+              </div>
+
+              {/* Segment 5: Travellers & Class */}
+              <div
+                className="fsw-segment fsw-seg-travellers"
+                onClick={() => {
+                  setTravellersConfigured(true);
+                  setActiveField(activeField === 'travellers' ? null : 'travellers');
+                }}
+              >
+                {travellersConfigured ? (
+                  <>
+                    <span className="fsw-seg-label">Travellers &amp; Class</span>
+                    <span className="fsw-seg-value">{travellersSummary}</span>
+                  </>
+                ) : (
+                  <span className="fsw-seg-placeholder">Travellers &amp; Class</span>
+                )}
+
+                {activeField === 'travellers' && (
+                  <div
+                    className="fsw-popover-menu fsw-travellers-popover"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="fsw-pax-row">
+                      <div>
+                        <strong>Adults</strong>
+                        <span>12+ yrs</span>
+                      </div>
+                      <div className="fsw-pax-ctrl">
+                        <button
+                          type="button"
+                          onClick={() => setAdults((v) => Math.max(1, v - 1))}
+                          disabled={adults <= 1}
+                        >
+                          −
+                        </button>
+                        <span>{adults}</span>
+                        <button
+                          type="button"
+                          onClick={() => setAdults((v) => Math.min(9, v + 1))}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="fsw-pax-row">
+                      <div>
+                        <strong>Children</strong>
+                        <span>2–12 yrs</span>
+                      </div>
+                      <div className="fsw-pax-ctrl">
+                        <button
+                          type="button"
+                          onClick={() => setChildren((v) => Math.max(0, v - 1))}
+                          disabled={children <= 0}
+                        >
+                          −
+                        </button>
+                        <span>{children}</span>
+                        <button
+                          type="button"
+                          onClick={() => setChildren((v) => Math.min(6, v + 1))}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="fsw-pax-row">
+                      <div>
+                        <strong>Infants</strong>
+                        <span>Under 2 yrs</span>
+                      </div>
+                      <div className="fsw-pax-ctrl">
+                        <button
+                          type="button"
+                          onClick={() => setInfants((v) => Math.max(0, v - 1))}
+                          disabled={infants <= 0}
+                        >
+                          −
+                        </button>
+                        <span>{infants}</span>
+                        <button
+                          type="button"
+                          onClick={() => setInfants((v) => Math.min(adults, v + 1))}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="fsw-cabin-section">
+                      <span className="fsw-cabin-title">Cabin Class</span>
+                      <div className="fsw-cabin-grid">
+                        {CABIN_CLASSES.map((cls) => (
+                          <button
+                            key={cls}
+                            type="button"
+                            className={`fsw-cabin-pill ${cabinClass === cls ? 'active' : ''}`}
+                            onClick={() => setCabinClass(cls)}
+                          >
+                            {cls}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="fsw-popover-done"
+                      onClick={() => setActiveField(null)}
+                    >
+                      Apply
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Segment 6: Search > Button */}
+              <button type="submit" className="fsw-search-btn">
+                <span>Search</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
             </div>
+          </form>
 
-            {/* Segment 2: To */}
-            <div className={`fsw-cell fsw-to-cell ${toInputError ? 'cell-error' : ''}`}>
-              <span className="fsw-cell-label">
-                To {toInputError && <span className="label-error-text">— Enter destination</span>}
-              </span>
-              <input
-                type="text"
-                className={`fsw-cell-input placeholder-highlight ${toInputError ? 'input-error' : ''}`}
-                value={toLoc}
-                onChange={(e) => {
-                  setToLoc(e.target.value);
-                  if (e.target.value.trim()) setToInputError(false);
-                }}
-                placeholder="Where to? (e.g. Dubai, Singapore, Delhi)"
-              />
+          {/* 3. Special Fares (Optional) Row */}
+          <div className="fsw-special-fares-row">
+            <span className="fsw-sf-heading">
+              <strong>Special Fares</strong> <span className="fsw-sf-opt">(Optional) :</span>
+            </span>
+            <div className="fsw-sf-pills">
+              {SPECIAL_FARES.map((fare) => (
+                <button
+                  key={fare}
+                  type="button"
+                  className={`fsw-sf-pill ${specialFare === fare ? 'active' : ''}`}
+                  onClick={() => setSpecialFare(specialFare === fare ? '' : fare)}
+                >
+                  {fare}
+                </button>
+              ))}
             </div>
-
-            {/* Segment 3: Depart */}
-            <div className={`fsw-cell fsw-depart-cell ${departDateError ? 'cell-error' : ''}`}>
-              <span className="fsw-cell-label">
-                Depart {departDateError && <span className="label-error-text">— Select date</span>}
-              </span>
-              <input
-                type="date"
-                min={todayStr}
-                className={`fsw-cell-input date-input ${departDateError ? 'input-error' : ''}`}
-                value={departDate}
-                onChange={(e) => {
-                  setDepartDate(e.target.value);
-                  if (e.target.value) setDepartDateError(false);
-                }}
-              />
-            </div>
-
-            {/* Segment 4: Return */}
-            <div className={`fsw-cell fsw-return-cell ${tripType === 'One way' ? 'disabled-cell' : ''} ${returnDateError ? 'cell-error' : ''}`}>
-              <span className="fsw-cell-label">
-                {tripType === 'One way' ? 'Return (One-way)' : 'Return'}
-                {returnDateError && <span className="label-error-text">— Select date</span>}
-              </span>
-              <input
-                type="date"
-                min={departDate || todayStr}
-                disabled={tripType === 'One way'}
-                className={`fsw-cell-input date-input ${returnDateError ? 'input-error' : ''}`}
-                value={tripType === 'One way' ? '' : returnDate}
-                onChange={(e) => {
-                  setReturnDate(e.target.value);
-                  if (e.target.value) setReturnDateError(false);
-                }}
-              />
-            </div>
-
-            {/* Segment 5: Travellers and Cabin Class */}
-            <div className="fsw-cell fsw-travellers-cell">
-              <span className="fsw-cell-label">Travellers and cabin class</span>
-              <input
-                type="text"
-                className="fsw-cell-input"
-                value={travellers}
-                onChange={(e) => setTravellers(e.target.value)}
-                placeholder="e.g. 1 Adult, Economy"
-              />
-            </div>
-
           </div>
 
-          {/* Search Submit Button */}
-          <button type="submit" className="fsw-search-submit-btn" title="Search live fares">
-            <span className="fsw-btn-title">Search flights</span>
-          </button>
-        </form>
+          {/* 4. Always opt for Free Cancellation Strip */}
+          <div
+            className={`fsw-free-cancel-strip ${freeCancellation ? 'checked' : ''}`}
+            onClick={() => setFreeCancellation(!freeCancellation)}
+          >
+            <div className="fsw-fc-left">
+              <input
+                type="checkbox"
+                checked={freeCancellation}
+                onChange={(e) => setFreeCancellation(e.target.checked)}
+                onClick={(e) => e.stopPropagation()}
+                className="fsw-fc-checkbox"
+                aria-label="Always opt for Free Cancellation"
+              />
+              <span className="fsw-fc-title">Always opt for Free Cancellation</span>
 
-        {/* Popular Destination Quick-Pick Chips */}
-        <div className="fsw-popular-chips-row">
-          <span className="fsw-chips-label">Popular Hubs:</span>
-          <div className="fsw-chips-list">
-            {popularDestinations.map((dest) => (
-              <button
-                key={dest}
-                type="button"
-                className="fsw-chip-btn"
-                onClick={() => {
-                  setToLoc(dest);
-                  setToInputError(false);
-                }}
-              >
-                {dest}
-              </button>
-            ))}
+              <div className="fsw-fc-perks">
+                <span className="fsw-fc-dot" aria-hidden="true">•</span>
+                <span className="fsw-fc-perk">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M3 7h18v4a2 2 0 1 0 0 4v4H3v-4a2 2 0 1 0 0-4V7z" />
+                    <path d="M9 9l6 6M15 9l-6 6" />
+                  </svg>
+                  <span>&#8377;0 cancellation fee</span>
+                </span>
+
+                <span className="fsw-fc-dot" aria-hidden="true">•</span>
+                <span className="fsw-fc-perk">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M10 9h4m-4 3h3l-3 4h4" />
+                  </svg>
+                  <span>No-questions-asked instant refunds</span>
+                </span>
+
+                <span className="fsw-fc-dot" aria-hidden="true">•</span>
+                <span className="fsw-fc-perk">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M4 12a8 8 0 0 1 16 0" />
+                    <rect x="2" y="12" width="4" height="6" rx="2" />
+                    <rect x="18" y="12" width="4" height="6" rx="2" />
+                  </svg>
+                  <span>Priority customer service</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Right Monochrome Shield Emblem */}
+            <div className="fsw-fc-shield" aria-hidden="true">
+              <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                <path
+                  d="M12 1.5L2 5.8V13.2C2 19.6 6.2 25.1 12 26.8C17.8 25.1 22 19.6 22 13.2V5.8L12 1.5Z"
+                  fill="rgba(255, 255, 255, 0.25)"
+                  stroke="rgba(255, 255, 255, 0.85)"
+                  strokeWidth="1.6"
+                />
+                <path
+                  d="M12 3.2V25C16.7 23.5 20.2 18.8 20.2 13.2V6.9L12 3.2Z"
+                  fill="rgba(255, 255, 255, 0.22)"
+                />
+              </svg>
+            </div>
           </div>
-        </div>
-
-        {/* Bottom Checkbox Options - Streamlined to only Direct flights and Nearby airports */}
-        <div className="fsw-bottom-row streamlined">
-          <label className="fsw-checkbox-label">
-            <input
-              type="checkbox"
-              checked={directOnly}
-              onChange={(e) => setDirectOnly(e.target.checked)}
-              className="fsw-custom-checkbox"
-            />
-            <span>Direct flights only</span>
-          </label>
-          <label className="fsw-checkbox-label">
-            <input
-              type="checkbox"
-              checked={nearbyAirports}
-              onChange={(e) => setNearbyAirports(e.target.checked)}
-              className="fsw-custom-checkbox"
-            />
-            <span>Add nearby airports</span>
-          </label>
         </div>
 
         {/* Loading Radar Scanner State */}
@@ -358,7 +636,7 @@ const FlightSearchWidget = ({ variant = 'default' }) => {
           <div className="fsw-loading-scanner-box">
             <div className="fsw-radar-spinner">
               <span className="fsw-radar-sweep"></span>
-              <span className="fsw-radar-icon">✈️</span>
+              <span className="fsw-radar-icon">✈</span>
             </div>
             <h4>Searching real-time airfares...</h4>
             <p>Comparing live seat availability and fares across 25+ global carriers</p>
@@ -376,7 +654,6 @@ const FlightSearchWidget = ({ variant = 'default' }) => {
             }}
           />
         )}
-
       </div>
     </section>
   );
